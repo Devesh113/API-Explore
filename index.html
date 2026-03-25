@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Explorer | FOAI Project</title>
+  <meta name="description" content="Explore public APIs including Dog images, Jokes, Random Users and JSON posts — a modern interactive API showcase.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Hero Header -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="badge">✦ Live API Dashboard</div>
+      <h1>API <span class="gradient-text">Explorer</span></h1>
+      <p>Interact with real-time public APIs. Dogs, Jokes, Profiles &amp; Posts — all in one place.</p>
+    </div>
+  </header>
+
+  <main class="grid-container">
+
+    <!-- ===================== CARD 1 — DOG FINDER ===================== -->
+    <section class="card" id="dog-card">
+      <div class="card-header">
+        <div class="card-icon">🐶</div>
+        <div>
+          <h2>Dog Finder</h2>
+          <p class="card-subtitle">Random dog images via Dog CEO API</p>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="dog-image-wrapper" id="dog-image-wrapper">
+          <div class="placeholder-box" id="dog-placeholder">
+            <span class="placeholder-icon">🐾</span>
+            <span>Click "Get Dog" to fetch a pup!</span>
+          </div>
+          <img id="dog-image" src="" alt="Random Dog" class="dog-img hidden" />
+          <div class="loading-overlay hidden" id="dog-loading">
+            <div class="spinner"></div>
+          </div>
+        </div>
+        <div id="dog-breed-tag" class="breed-tag hidden"></div>
+        <div id="dog-error" class="error-msg hidden"></div>
+      </div>
+
+      <div class="card-footer">
+        <button class="btn btn-primary" id="get-dog-btn" onclick="getDog()">
+          <span class="btn-icon">🐕</span> Get Dog
+        </button>
+        <button class="btn btn-secondary hidden" id="copy-url-btn" onclick="copyDogUrl()">
+          <span class="btn-icon">📋</span> Copy Image URL
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== CARD 2 — JOKE GENERATOR ===================== -->
+    <section class="card" id="joke-card">
+      <div class="card-header">
+        <div class="card-icon">😂</div>
+        <div>
+          <h2>Joke Generator</h2>
+          <p class="card-subtitle">Random jokes via Official Joke API</p>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="joke-box" id="joke-box">
+          <div class="placeholder-box" id="joke-placeholder">
+            <span class="placeholder-icon">🎭</span>
+            <span>Press "Get Joke" for a laugh!</span>
+          </div>
+          <div id="joke-content" class="hidden">
+            <p class="joke-setup" id="joke-setup"></p>
+            <div class="punchline-wrapper" id="punchline-wrapper">
+              <div class="punchline-divider"></div>
+              <p class="joke-punchline" id="joke-punchline"></p>
+            </div>
+          </div>
+          <div class="loading-overlay hidden" id="joke-loading">
+            <div class="spinner"></div>
+          </div>
+        </div>
+        <div id="joke-error" class="error-msg hidden"></div>
+      </div>
+
+      <div class="card-footer">
+        <button class="btn btn-primary" id="get-joke-btn" onclick="getJoke()">
+          <span class="btn-icon">🎲</span> Get Joke
+        </button>
+        <button class="btn btn-secondary" id="next-joke-btn" onclick="getJoke()">
+          <span class="btn-icon">⏭</span> Next Joke
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== CARD 3 — RANDOM USER PROFILE ===================== -->
+    <section class="card" id="user-card">
+      <div class="card-header">
+        <div class="card-icon">👤</div>
+        <div>
+          <h2>Random User Profile</h2>
+          <p class="card-subtitle">Real-looking profiles via randomuser.me</p>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="user-profile-box" id="user-profile-box">
+          <div class="placeholder-box" id="user-placeholder">
+            <span class="placeholder-icon">🌍</span>
+            <span>Hit "Get User" to meet someone!</span>
+          </div>
+          <div id="user-content" class="hidden">
+            <div class="user-avatar-ring">
+              <img id="user-avatar" src="" alt="User Avatar" class="user-avatar" />
+            </div>
+            <h3 id="user-name" class="user-name"></h3>
+            <div class="user-details">
+              <div class="detail-row">
+                <span class="detail-label">📧 Email</span>
+                <span id="user-email" class="detail-value"></span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">🌍 Country</span>
+                <span id="user-country" class="detail-value"></span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">🎂 Age</span>
+                <span id="user-age" class="detail-value"></span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">📞 Phone</span>
+                <span id="user-phone" class="detail-value"></span>
+              </div>
+            </div>
+          </div>
+          <div class="loading-overlay hidden" id="user-loading">
+            <div class="spinner"></div>
+          </div>
+        </div>
+        <div id="user-error" class="error-msg hidden"></div>
+      </div>
+
+      <div class="card-footer">
+        <button class="btn btn-primary" onclick="getUser()">
+          <span class="btn-icon">🔀</span> Get User
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== CARD 4 — JSONPLACEHOLDER ===================== -->
+    <section class="card card-wide" id="posts-card">
+      <div class="card-header">
+        <div class="card-icon">📝</div>
+        <div>
+          <h2>JSONPlaceholder Posts</h2>
+          <p class="card-subtitle">Fake posts API — jsonplaceholder.typicode.com</p>
+        </div>
+        <div class="tab-group">
+          <button class="tab active" onclick="switchTab('posts', this)" id="tab-posts">Posts</button>
+          <button class="tab" onclick="switchTab('comments', this)" id="tab-comments">Comments</button>
+          <button class="tab" onclick="switchTab('albums', this)" id="tab-albums">Albums</button>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div id="posts-error" class="error-msg hidden"></div>
+        <div class="loading-overlay hidden" id="posts-loading">
+          <div class="spinner"></div>
+        </div>
+        <div id="posts-list" class="posts-list"></div>
+      </div>
+
+      <div class="card-footer">
+        <button class="btn btn-primary" onclick="loadMore()" id="load-more-btn">
+          <span class="btn-icon">➕</span> Load More
+        </button>
+        <span id="posts-count" class="count-badge"></span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with ❤️ using public APIs &mdash; Dog CEO · Official Joke API · RandomUser.me · JSONPlaceholder</p>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden">Copied to clipboard! 📋</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
